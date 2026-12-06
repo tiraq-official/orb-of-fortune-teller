@@ -177,6 +177,42 @@
       opacity: 1;
       letter-spacing: -0.025em;
     }
+    .md3-copy-reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 560ms var(--md-ease-decel), transform 560ms var(--md-ease-decel);
+    }
+    .reveal-on-scroll.is-visible .md3-copy-reveal,
+    .stack-card-visible .md3-copy-reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .md3-link-underline {
+      position: relative;
+      display: inline-block;
+    }
+    .md3-link-underline::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 1.5px;
+      background-color: currentColor;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 280ms var(--md-ease-decel);
+    }
+    .group:hover .md3-link-underline::after,
+    .md3-link-underline:hover::after {
+      transform: scaleX(1);
+    }
+    .md3-quote-part {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: md3TextRise 540ms var(--md-ease-decel) both;
+    }
     .md3-hero-enter {
       animation: md3HeroEnter 0.65s var(--md-ease-decel) both;
     }
@@ -334,10 +370,9 @@
               <span class="md3-text-mask block"><span class="md3-text-rise" style="animation-delay: 170ms;">until it feels <span class="md3-text-mask align-bottom"><span id="hero-rotating-phrase" class="md3-word-in" style="color: var(--md-primary);">brand new.</span></span></span></span>
             </h1>
 
-            <p class="md3-stagger text-base sm:text-xl leading-relaxed max-w-2xl" style="color: var(--md-on-surface-variant); animation-delay: 180ms;">
-              ROMs, kernels, device trees and the odd 3 a.m. build. I&apos;m
-              <strong style="color: var(--md-on-surface);">Tiraq</strong>
-              – I make phones do things their makers never planned.
+            <p class="text-base sm:text-xl leading-relaxed max-w-2xl" style="color: var(--md-on-surface-variant);">
+              <span class="md3-quote-part" style="animation-delay: 240ms;">ROMs, kernels, device trees and the odd 3 a.m. build.</span>
+              <span class="md3-quote-part" style="animation-delay: 340ms;">I&apos;m <strong style="color: var(--md-on-surface);">Tiraq</strong> – I make phones do things their makers never planned.</span>
             </p>
 
             <div class="md3-stagger flex flex-wrap items-center gap-3 pt-1" style="animation-delay: 240ms;">
@@ -398,7 +433,7 @@
             <div class="rounded-[24px] p-5 flex items-center justify-between gap-3" style="background-color: var(--md-primary-container); color: var(--md-on-primary-container);">
               <div>
                 <div class="text-[11px] font-semibold uppercase tracking-wider opacity-75">Philosophy</div>
-                <div class="text-base font-bold leading-snug mt-0.5">&ldquo;Build it. Break it. Then figure out why.&rdquo;</div>
+                <div class="text-base font-bold leading-snug mt-0.5"><span class="md3-quote-part" style="animation-delay: 360ms;">&ldquo;Build it.</span> <span class="md3-quote-part" style="animation-delay: 480ms;">Break it.</span> <span class="md3-quote-part" style="animation-delay: 600ms;">Then figure out why.&rdquo;</span></div>
               </div>
               <i data-lucide="cpu" class="w-6 h-6 shrink-0 opacity-85"></i>
             </div>
@@ -417,15 +452,15 @@
           <div class="space-y-4">
             <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold" style="background-color: var(--md-secondary-container); color: var(--md-on-secondary-container);">About</span>
             <h2 class="text-3xl font-bold tracking-tight"><span class="md3-heading-reveal"><span>Right, hello.</span></span></h2>
-            <p class="text-base font-semibold">I&apos;m Tiraq – Saptak Maji on the official paperwork.</p>
-            <p class="text-sm sm:text-base leading-relaxed" style="color: var(--md-on-surface-variant);">
+            <p class="md3-copy-reveal text-base font-semibold" style="transition-delay: 110ms;">I&apos;m Tiraq – Saptak Maji on the official paperwork.</p>
+            <p class="md3-copy-reveal text-sm sm:text-base leading-relaxed" style="color: var(--md-on-surface-variant); transition-delay: 200ms;">
               Student, tinkerer, and full-time resident of the Android rabbit hole. Most days I&apos;m deep in the AOSP world – writing device trees, patching kernels, and figuring out why a build that worked yesterday now refuses to boot. It&apos;s a hobby and a mild obsession.
             </p>
-            <p class="text-sm sm:text-base leading-relaxed" style="color: var(--md-on-surface-variant);">
+            <p class="md3-copy-reveal text-sm sm:text-base leading-relaxed" style="color: var(--md-on-surface-variant); transition-delay: 290ms;">
               Away from the terminal it&apos;s F1 race weekends, action RPGs, and playlists that swing wildly between very loud and very quiet. No in-between.
             </p>
           </div>
-          <div class="rounded-2xl border px-4 py-3 flex items-center justify-between text-xs" style="background-color: var(--md-surface-container-high); border-color: var(--md-outline-variant);">
+          <div class="md3-copy-reveal rounded-2xl border px-4 py-3 flex items-center justify-between text-xs" style="background-color: var(--md-surface-container-high); border-color: var(--md-outline-variant); transition-delay: 360ms;">
             <span style="color: var(--md-on-surface-variant);">Primary Target</span>
             <span class="font-mono font-semibold">motorola / fogos (sm6375)</span>
           </div>
@@ -433,7 +468,7 @@
 
         <div class="lg:col-span-7 flex flex-col gap-4">
           <div class="flex items-center justify-between px-1">
-            <h3 class="text-xl font-bold tracking-tight">Things I&apos;m into</h3>
+            <h3 class="text-xl font-bold tracking-tight"><span class="md3-heading-reveal"><span>Things I&apos;m into</span></span></h3>
             <span class="text-xs font-medium" style="color: var(--md-on-surface-variant);">Off &amp; on the terminal</span>
           </div>
           <div id="interests-bento" class="grid grid-cols-1 md:grid-cols-12 gap-4 flex-1"></div>
@@ -451,7 +486,7 @@
           </span>
           <h2 class="text-2xl sm:text-3xl font-bold tracking-tight"><span class="md3-heading-reveal"><span>My toolbox</span></span></h2>
         </div>
-        <p class="text-sm" style="color: var(--md-on-surface-variant);">Select a discipline to inspect the stack.</p>
+        <p class="md3-copy-reveal text-sm" style="color: var(--md-on-surface-variant); transition-delay: 120ms;">Select a discipline to inspect the stack.</p>
       </div>
 
       <div class="rounded-[28px] border p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6" style="background-color: var(--md-surface-container-low); border-color: var(--md-outline-variant);">
@@ -472,7 +507,7 @@
             </button>
           </div>
           <h2 class="text-2xl sm:text-3xl font-bold tracking-tight"><span class="md3-heading-reveal"><span>Selected works</span></span></h2>
-          <p id="works-count-label" class="text-sm mt-1" style="color: var(--md-on-surface-variant);"></p>
+          <p id="works-count-label" class="md3-copy-reveal text-sm mt-1" style="color: var(--md-on-surface-variant); transition-delay: 120ms;"></p>
         </div>
 
         <div class="flex items-center gap-2 w-full md:w-auto">
@@ -917,7 +952,7 @@
       }
 
       function renderInterests() {
-        document.getElementById('interests-bento').innerHTML = INTERESTS.map((item) => {
+        document.getElementById('interests-bento').innerHTML = INTERESTS.map((item, idx) => {
           const bg = item.tone === 'primary' ? 'var(--md-primary-container)' : item.tone === 'secondary' ? 'var(--md-secondary-container)' : item.tone === 'tertiary' ? 'var(--md-tertiary-container)' : 'var(--md-surface-container)';
           const fg = item.tone === 'primary' ? 'var(--md-on-primary-container)' : item.tone === 'secondary' ? 'var(--md-on-secondary-container)' : item.tone === 'tertiary' ? 'var(--md-on-tertiary-container)' : 'var(--md-on-surface)';
           const iconBg = item.tone === 'surface' ? 'var(--md-surface-container-highest)' : state.isDark ? 'rgba(0,0,0,0.24)' : 'rgba(255,255,255,0.45)';
@@ -929,8 +964,8 @@
               <span class="text-[11px] font-semibold uppercase tracking-wider opacity-75">${item.tag}</span>
             </div>
             <div>
-              <h4 class="font-bold text-base tracking-tight">${item.title}</h4>
-              <p class="text-xs sm:text-sm opacity-85 mt-1 leading-relaxed">${item.description}</p>
+              <h4 class="md3-copy-reveal font-bold text-base tracking-tight" style="transition-delay: ${80 + idx * 55}ms;">${item.title}</h4>
+              <p class="md3-copy-reveal text-xs sm:text-sm opacity-85 mt-1 leading-relaxed" style="transition-delay: ${130 + idx * 55}ms;">${item.description}</p>
             </div>
           </div>`;
         }).join('');
@@ -963,8 +998,8 @@
         stage.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b" style="border-color: var(--md-outline-variant);">
             <div>
-              <h3 class="text-lg sm:text-xl font-bold tracking-tight">${activeGroup.label}</h3>
-              <p class="text-xs sm:text-sm mt-0.5" style="color: var(--md-on-surface-variant);">${activeGroup.subtitle}</p>
+              <h3 class="text-lg sm:text-xl font-bold tracking-tight"><span class="md3-text-mask"><span class="md3-text-rise">${activeGroup.label}</span></span></h3>
+              <p class="md3-quote-part text-xs sm:text-sm mt-0.5" style="color: var(--md-on-surface-variant); animation-delay: 90ms;">${activeGroup.subtitle}</p>
             </div>
             <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background-color: var(--md-primary-container); color: var(--md-on-primary-container);">${activeGroup.items.length} tools</span>
           </div>
@@ -1100,8 +1135,8 @@
                           </div>
 
                           <div>
-                            <h3 class="text-xl sm:text-3xl font-bold tracking-tight break-words leading-tight">${p.title}</h3>
-                            <p class="text-sm sm:text-base leading-relaxed mt-2" style="color: var(--md-on-surface-variant);">${p.description}</p>
+                            <h3 class="md3-copy-reveal text-xl sm:text-3xl font-bold tracking-tight break-words leading-tight" style="transition-delay: 40ms;">${p.title}</h3>
+                            <p class="md3-copy-reveal text-sm sm:text-base leading-relaxed mt-2" style="color: var(--md-on-surface-variant); transition-delay: 110ms;">${p.description}</p>
                           </div>
 
                           <div class="flex flex-wrap items-center gap-2.5 pt-1">
@@ -1120,7 +1155,7 @@
                         <div class="lg:col-span-5 rounded-[24px] border p-5 space-y-2.5" style="background-color: var(--md-surface-container-lowest); border-color: var(--md-outline-variant);">
                           <div class="text-[11px] font-semibold uppercase tracking-wider opacity-75">What makes it tick</div>
                           <ul class="space-y-2 text-xs sm:text-sm">
-                            ${p.highlights.map((h) => `<li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 shrink-0 mt-0.5" style="color: var(--md-primary);"></i><span>${h}</span></li>`).join('')}
+                            ${p.highlights.map((h, hIdx) => `<li class="md3-copy-reveal flex items-start gap-2.5" style="transition-delay: ${140 + hIdx * 70}ms;"><i data-lucide="check-circle-2" class="w-4 h-4 shrink-0 mt-0.5" style="color: var(--md-primary);"></i><span>${h}</span></li>`).join('')}
                           </ul>
                         </div>
                       </div>
@@ -1146,6 +1181,15 @@
               renderProjects();
             });
           }
+          const stackObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('stack-card-visible');
+                stackObserver.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12 });
+          container.querySelectorAll('#scroll-stack-list .md3-stack-card').forEach((card) => stackObserver.observe(card));
           updateStackDepth();
         } else if (state.viewMode === 'carousel') {
           container.innerHTML = `
@@ -1245,7 +1289,7 @@
       }
 
       function renderSocials() {
-        document.getElementById('social-grid').innerHTML = SOCIAL_LINKS.map((l) => {
+        document.getElementById('social-grid').innerHTML = SOCIAL_LINKS.map((l, idx) => {
           const iconBg = l.tone === 'primary' ? 'var(--md-primary-container)' : l.tone === 'secondary' ? 'var(--md-secondary-container)' : l.tone === 'tertiary' ? 'var(--md-tertiary-container)' : 'var(--md-surface-container-highest)';
           const iconFg = l.tone === 'primary' ? 'var(--md-on-primary-container)' : l.tone === 'secondary' ? 'var(--md-on-secondary-container)' : l.tone === 'tertiary' ? 'var(--md-on-tertiary-container)' : 'var(--md-on-surface)';
           return `<a href="${l.url}" target="_blank" rel="noreferrer" class="md3-state-layer md3-glow-card group rounded-[24px] border p-5 h-full flex flex-col justify-between gap-4 hover:-translate-y-1 hover:shadow-md" style="background-color: var(--md-surface-container); border-color: var(--md-outline-variant);">
@@ -1256,9 +1300,9 @@
               <i data-lucide="arrow-up-right" class="w-4 h-4" style="color: var(--md-on-surface-variant);"></i>
             </div>
             <div>
-              <div class="font-bold text-base">${l.name}</div>
-              <div class="text-xs font-mono mt-0.5 break-all" style="color: var(--md-primary);">${l.handle}</div>
-              <p class="text-xs mt-1.5 leading-relaxed" style="color: var(--md-on-surface-variant);">${l.description}</p>
+              <div class="md3-copy-reveal font-bold text-base" style="transition-delay: ${60 + idx * 50}ms;">${l.name}</div>
+              <div class="md3-copy-reveal text-xs font-mono mt-0.5 break-all" style="color: var(--md-primary); transition-delay: ${100 + idx * 50}ms;"><span class="md3-link-underline">${l.handle}</span></div>
+              <p class="md3-copy-reveal text-xs mt-1.5 leading-relaxed" style="color: var(--md-on-surface-variant); transition-delay: ${140 + idx * 50}ms;">${l.description}</p>
             </div>
           </a>`;
         }).join('');
