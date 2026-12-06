@@ -16,6 +16,7 @@
       --md-ease-decel: cubic-bezier(0.05, 0.7, 0.1, 1.0);
       --md-ease-accel: cubic-bezier(0.3, 0.0, 0.8, 0.15);
       --md-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --md-expressive-spatial: cubic-bezier(0.22, 1.24, 0.36, 1);
     }
     html {
       scroll-behavior: smooth;
@@ -92,7 +93,28 @@
       pointer-events: auto;
     }
     #nav-pill-indicator {
-      transition: transform 380ms var(--md-ease-decel), width 380ms var(--md-ease-decel), opacity 250ms var(--md-ease);
+      will-change: transform, width;
+      transition: opacity 220ms var(--md-ease);
+    }
+    /* M3 Expressive Shape-Morphing Buttons & Chips */
+    .md3-expressive-btn {
+      transition: border-radius 280ms var(--md-expressive-spatial), transform 260ms var(--md-expressive-spatial), background-color 240ms var(--md-ease), box-shadow 240ms var(--md-ease);
+    }
+    .md3-expressive-btn:active {
+      border-radius: 14px !important;
+      transform: scale(0.95);
+    }
+    .md3-chip {
+      transition: border-radius 320ms var(--md-expressive-spatial), background-color 240ms var(--md-ease), color 240ms var(--md-ease), transform 240ms var(--md-expressive-spatial);
+    }
+    @keyframes md3WaveSlide {
+      from { transform: translateX(0); }
+      to { transform: translateX(-28px); }
+    }
+    .md3-wavy-svg-track {
+      width: calc(100% + 28px);
+      height: 10px;
+      animation: md3WaveSlide 1.1s linear infinite;
     }
     @keyframes md3SpotlightEnter {
       0% { opacity: 0; transform: translateY(16px) scale(0.975); }
@@ -124,8 +146,8 @@
       transition: transform 340ms var(--md-ease-decel), box-shadow 340ms var(--md-ease), border-color 260ms var(--md-ease);
     }
     .md3-stack-card {
-      will-change: transform, opacity;
-      transition: transform 180ms linear, box-shadow 300ms var(--md-ease), border-color 260ms var(--md-ease);
+      will-change: transform;
+      transition: box-shadow 300ms var(--md-ease), border-color 260ms var(--md-ease);
     }
     @keyframes md3TextRise {
       0% { transform: translateY(108%); opacity: 0; }
@@ -213,6 +235,40 @@
       transform: translateY(10px);
       animation: md3TextRise 540ms var(--md-ease-decel) both;
     }
+    .md3-bio-word {
+      display: inline-block;
+      opacity: 0.18;
+      transform: translateY(3px);
+      transition: opacity 420ms var(--md-ease-decel), transform 420ms var(--md-ease-decel);
+    }
+    .md3-bio-word.is-lit {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @keyframes md3ExpressiveSpin {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(90deg) scale(0.88); }
+      50% { transform: rotate(180deg) scale(1.06); }
+      75% { transform: rotate(270deg) scale(0.9); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+    .md3-shape-loader {
+      width: 15px;
+      height: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .md3-shape-loader svg {
+      animation: md3ExpressiveSpin 4.4s cubic-bezier(0.35, 0.0, 0.25, 1.0) infinite;
+    }
+    .md3-shape-loader.is-loading svg {
+      animation: md3ExpressiveSpin 1.9s cubic-bezier(0.35, 0.0, 0.25, 1.0) infinite;
+    }
+    .md3-shape-loader path {
+      transition: d 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
     .md3-hero-enter {
       animation: md3HeroEnter 0.65s var(--md-ease-decel) both;
     }
@@ -269,7 +325,7 @@
       pointer-events: auto;
     }
     #project-modal-card {
-      transition: transform 320ms var(--md-ease-decel), opacity 260ms var(--md-ease);
+      transition: transform 420ms var(--md-expressive-spatial), opacity 260ms var(--md-ease);
     }
     #project-modal.modal-closed #project-modal-card {
       opacity: 0;
@@ -288,8 +344,20 @@
   </style>
 </head>
 <body class="min-h-screen pb-24 md:pb-14 selection:bg-[var(--md-primary-container)] selection:text-[var(--md-on-primary-container)]">
-  <!-- MD3 Linear Scroll Progress Indicator -->
-  <div id="scroll-progress" aria-hidden="true" class="fixed top-0 left-0 right-0 h-[2.5px] z-50 origin-left transition-transform duration-150" style="background-color: var(--md-primary); transform: scaleX(0);"></div>
+  <!-- MD3 Expressive Wavy Linear Progress Indicator (true continuous SVG sine wave) -->
+  <div aria-hidden="true" class="fixed top-0 left-0 right-0 h-[10px] z-50 pointer-events-none flex items-center">
+    <div id="scroll-progress" class="h-[10px] overflow-hidden shrink-0 transition-[width] duration-150" style="width: 0%;">
+      <svg class="md3-wavy-svg-track block" preserveAspectRatio="none">
+        <defs>
+          <pattern id="md3-sine-wave" x="0" y="0" width="28" height="10" patternUnits="userSpaceOnUse">
+            <path d="M 0 5 Q 7 1.2, 14 5 T 28 5" fill="none" stroke="var(--md-primary)" stroke-width="2.6" stroke-linecap="round" />
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width="100%" height="10" fill="url(#md3-sine-wave)" />
+      </svg>
+    </div>
+    <div id="scroll-track-rest" class="flex-1 h-[3px] ml-1.5 rounded-full opacity-0 transition-opacity duration-300" style="background-color: var(--md-surface-container-highest);"></div>
+  </div>
 
   <!-- MD3 Sticky Top App Bar with rounded bottom corners -->
   <header id="top-app-bar" class="sticky top-0 z-40 border-b rounded-b-[24px] transition-all duration-300" style="background-color: var(--md-surface); border-color: transparent;">
@@ -376,15 +444,15 @@
             </p>
 
             <div class="md3-stagger flex flex-wrap items-center gap-3 pt-1" style="animation-delay: 240ms;">
-              <a href="#works" class="md3-state-layer inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold shadow-sm transition-transform active:scale-95" style="background-color: var(--md-primary); color: var(--md-on-primary);">
+              <a href="#works" class="md3-state-layer md3-expressive-btn inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold shadow-sm" style="background-color: var(--md-primary); color: var(--md-on-primary);">
                 Explore Selected Works
                 <i data-lucide="chevron-right" class="w-4 h-4"></i>
               </a>
-              <a href="https://github.com/fogos-5-4" target="_blank" rel="noreferrer" class="md3-state-layer inline-flex items-center gap-2 px-5 py-3.5 rounded-full text-sm font-semibold transition-transform active:scale-95" style="background-color: var(--md-secondary-container); color: var(--md-on-secondary-container);">
+              <a href="https://github.com/fogos-5-4" target="_blank" rel="noreferrer" class="md3-state-layer md3-expressive-btn inline-flex items-center gap-2 px-5 py-3.5 rounded-full text-sm font-semibold" style="background-color: var(--md-secondary-container); color: var(--md-on-secondary-container);">
                 <i data-lucide="folder-git-2" class="w-4 h-4"></i>
                 fogos-5-4 Org
               </a>
-              <a href="https://github.com/tiraq-official" target="_blank" rel="noreferrer" class="md3-state-layer inline-flex items-center gap-2 px-5 py-3.5 rounded-full border text-sm font-semibold transition-transform active:scale-95" style="border-color: var(--md-outline); color: var(--md-primary);">
+              <a href="https://github.com/tiraq-official" target="_blank" rel="noreferrer" class="md3-state-layer md3-expressive-btn inline-flex items-center gap-2 px-5 py-3.5 rounded-full border text-sm font-semibold" style="border-color: var(--md-outline); color: var(--md-primary);">
                 <i data-lucide="github" class="w-4 h-4"></i>
                 @tiraq-official
               </a>
@@ -435,7 +503,11 @@
                 <div class="text-[11px] font-semibold uppercase tracking-wider opacity-75">Philosophy</div>
                 <div class="text-base font-bold leading-snug mt-0.5"><span class="md3-quote-part" style="animation-delay: 360ms;">&ldquo;Build it.</span> <span class="md3-quote-part" style="animation-delay: 480ms;">Break it.</span> <span class="md3-quote-part" style="animation-delay: 600ms;">Then figure out why.&rdquo;</span></div>
               </div>
-              <i data-lucide="cpu" class="w-6 h-6 shrink-0 opacity-85"></i>
+              <span class="md3-shape-loader shrink-0" style="width: 28px; height: 28px;" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="w-full h-full" style="fill: var(--md-on-primary-container); opacity: 0.85;">
+                  <path class="md3-morph-path" d="M12 2 C15.2 2 16 5.2 18.4 5.6 C20.8 6 22 8.8 22 12 C22 15.2 18.8 16 18.4 18.4 C18 20.8 15.2 22 12 22 C8.8 22 8 18.8 5.6 18.4 C3.2 18 2 15.2 2 12 C2 8.8 5.2 8 5.6 5.6 C6 3.2 8.8 2 12 2 Z"></path>
+                </svg>
+              </span>
             </div>
           </div>
         </div>
@@ -448,17 +520,20 @@
     <!-- ABOUT & THINGS I'M INTO -->
     <section id="about" class="scroll-mt-24 space-y-8 reveal-on-scroll">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <div class="lg:col-span-5 rounded-[28px] border p-7 sm:p-8 flex flex-col justify-between gap-6" style="background-color: var(--md-surface-container-low); border-color: var(--md-outline-variant);">
+        <div id="about-bio-card" class="lg:col-span-5 rounded-[28px] border p-7 sm:p-8 flex flex-col justify-between gap-6" style="background-color: var(--md-surface-container-low); border-color: var(--md-outline-variant);">
           <div class="space-y-4">
-            <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold" style="background-color: var(--md-secondary-container); color: var(--md-on-secondary-container);">About</span>
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold" style="background-color: var(--md-secondary-container); color: var(--md-on-secondary-container);">About</span>
+              <button id="replay-about-type-btn" type="button" title="Replay typewriter animation" aria-label="Replay About typewriter animation" class="md3-state-layer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors" style="background-color: var(--md-surface-container-high); color: var(--md-on-surface-variant);">
+                <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
+                Replay
+              </button>
+            </div>
             <h2 class="text-3xl font-bold tracking-tight"><span class="md3-heading-reveal"><span>Right, hello.</span></span></h2>
-            <p class="md3-copy-reveal text-base font-semibold" style="transition-delay: 110ms;">I&apos;m Tiraq – Saptak Maji on the official paperwork.</p>
-            <p class="md3-copy-reveal text-sm sm:text-base leading-relaxed" style="color: var(--md-on-surface-variant); transition-delay: 200ms;">
-              Student, tinkerer, and full-time resident of the Android rabbit hole. Most days I&apos;m deep in the AOSP world – writing device trees, patching kernels, and figuring out why a build that worked yesterday now refuses to boot. It&apos;s a hobby and a mild obsession.
-            </p>
-            <p class="md3-copy-reveal text-sm sm:text-base leading-relaxed" style="color: var(--md-on-surface-variant); transition-delay: 290ms;">
-              Away from the terminal it&apos;s F1 race weekends, action RPGs, and playlists that swing wildly between very loud and very quiet. No in-between.
-            </p>
+
+            <p id="about-type-1" class="text-base font-semibold" data-text="I'm Tiraq – Saptak Maji on the official paperwork.">I&apos;m Tiraq – Saptak Maji on the official paperwork.</p>
+            <p id="about-type-2" class="text-sm sm:text-base leading-relaxed" style="color: var(--md-on-surface-variant);" data-text="Student, tinkerer, and full-time resident of the Android rabbit hole. Most days I'm deep in the AOSP world – writing device trees, patching kernels, and figuring out why a build that worked yesterday now refuses to boot. It's a hobby and a mild obsession.">Student, tinkerer, and full-time resident of the Android rabbit hole. Most days I&apos;m deep in the AOSP world – writing device trees, patching kernels, and figuring out why a build that worked yesterday now refuses to boot. It&apos;s a hobby and a mild obsession.</p>
+            <p id="about-type-3" class="text-sm sm:text-base leading-relaxed" style="color: var(--md-on-surface-variant);" data-text="Away from the terminal it's F1 race weekends, action RPGs, and playlists that swing wildly between very loud and very quiet. No in-between.">Away from the terminal it&apos;s F1 race weekends, action RPGs, and playlists that swing wildly between very loud and very quiet. No in-between.</p>
           </div>
           <div class="md3-copy-reveal rounded-2xl border px-4 py-3 flex items-center justify-between text-xs" style="background-color: var(--md-surface-container-high); border-color: var(--md-outline-variant); transition-delay: 360ms;">
             <span style="color: var(--md-on-surface-variant);">Primary Target</span>
@@ -501,8 +576,12 @@
         <div>
           <div class="flex flex-wrap items-center gap-2 mb-2">
             <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold" style="background-color: var(--md-primary-container); color: var(--md-on-primary-container);">Portfolio</span>
-            <button id="sync-github-btn" type="button" title="Refresh live repositories from GitHub" class="md3-state-layer inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] font-medium transition-colors" style="background-color: var(--md-surface-container-low); border-color: var(--md-outline-variant); color: var(--md-on-surface-variant);">
-              <i id="sync-github-icon" data-lucide="refresh-cw" class="w-3 h-3"></i>
+            <button id="sync-github-btn" type="button" title="Refresh live repositories from GitHub" class="md3-state-layer inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-medium transition-colors" style="background-color: var(--md-surface-container-low); border-color: var(--md-outline-variant); color: var(--md-on-surface-variant);">
+              <span id="sync-github-loader" class="md3-shape-loader" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="w-full h-full" style="fill: var(--md-primary);">
+                  <path id="sync-github-shape" d="M12 2 C15.2 2 16 5.2 18.4 5.6 C20.8 6 22 8.8 22 12 C22 15.2 18.8 16 18.4 18.4 C18 20.8 15.2 22 12 22 C8.8 22 8 18.8 5.6 18.4 C3.2 18 2 15.2 2 12 C2 8.8 5.2 8 5.6 5.6 C6 3.2 8.8 2 12 2 Z"></path>
+                </svg>
+              </span>
               <span id="sync-github-status">Syncing GitHub…</span>
             </button>
           </div>
@@ -743,6 +822,96 @@
             '--md-outline': '#7A8479', '--md-outline-variant': '#273028',
           },
         },
+        cobalt: {
+          name: 'Cobalt',
+          swatch: '#265CB3',
+          light: {
+            '--md-primary': '#265CB3', '--md-on-primary': '#FFFFFF',
+            '--md-primary-container': '#D8E2FF', '--md-on-primary-container': '#001A41',
+            '--md-secondary': '#565E71', '--md-on-secondary': '#FFFFFF',
+            '--md-secondary-container': '#DAE2F9', '--md-on-secondary-container': '#131C2B',
+            '--md-tertiary': '#715573', '--md-on-tertiary': '#FFFFFF',
+            '--md-tertiary-container': '#FBD7FC', '--md-on-tertiary-container': '#29132D',
+            '--md-surface': '#F9F9FF', '--md-surface-container-lowest': '#FFFFFF',
+            '--md-surface-container-low': '#F2F3FA', '--md-surface-container': '#ECEDF4',
+            '--md-surface-container-high': '#E6E8EE', '--md-surface-container-highest': '#E0E2E9',
+            '--md-on-surface': '#191B20', '--md-on-surface-variant': '#44474F',
+            '--md-outline': '#74777F', '--md-outline-variant': '#C4C6D0',
+          },
+          dark: {
+            '--md-primary': '#ADC6FF', '--md-on-primary': '#002E69',
+            '--md-primary-container': '#094391', '--md-on-primary-container': '#D8E2FF',
+            '--md-secondary': '#BEC6DC', '--md-on-secondary': '#283041',
+            '--md-secondary-container': '#394154', '--md-on-secondary-container': '#DAE2F9',
+            '--md-tertiary': '#DFBCDF', '--md-on-tertiary': '#402843',
+            '--md-tertiary-container': '#543A57', '--md-on-tertiary-container': '#FBD7FC',
+            '--md-surface': '#10131A', '--md-surface-container-lowest': '#0B0E14',
+            '--md-surface-container-low': '#171B23', '--md-surface-container': '#1D212A',
+            '--md-surface-container-high': '#262B35', '--md-surface-container-highest': '#303540',
+            '--md-on-surface': '#E2E4EC', '--md-on-surface-variant': '#B4B9C6',
+            '--md-outline': '#7D828F', '--md-outline-variant': '#2A303B',
+          },
+        },
+        rose: {
+          name: 'Berry Rose',
+          swatch: '#9C3D62',
+          light: {
+            '--md-primary': '#9C3D62', '--md-on-primary': '#FFFFFF',
+            '--md-primary-container': '#FFD9E3', '--md-on-primary-container': '#3E001E',
+            '--md-secondary': '#74565F', '--md-on-secondary': '#FFFFFF',
+            '--md-secondary-container': '#FFD9E3', '--md-on-secondary-container': '#2B151C',
+            '--md-tertiary': '#7D5635', '--md-on-tertiary': '#FFFFFF',
+            '--md-tertiary-container': '#FFDCC1', '--md-on-tertiary-container': '#2F1500',
+            '--md-surface': '#FFF8F8', '--md-surface-container-lowest': '#FFFFFF',
+            '--md-surface-container-low': '#FCF0F2', '--md-surface-container': '#F6EAEC',
+            '--md-surface-container-high': '#F0E4E6', '--md-surface-container-highest': '#EADEE1',
+            '--md-on-surface': '#22191C', '--md-on-surface-variant': '#514347',
+            '--md-outline': '#837377', '--md-outline-variant': '#D5C2C6',
+          },
+          dark: {
+            '--md-primary': '#FFB0C9', '--md-on-primary': '#5F1133',
+            '--md-primary-container': '#7A2448', '--md-on-primary-container': '#FFD9E3',
+            '--md-secondary': '#E3BDC7', '--md-on-secondary': '#422931',
+            '--md-secondary-container': '#543942', '--md-on-secondary-container': '#FFD9E3',
+            '--md-tertiary': '#F0BC94', '--md-on-tertiary': '#48290C',
+            '--md-tertiary-container': '#5E3B1D', '--md-on-tertiary-container': '#FFDCC1',
+            '--md-surface': '#171113', '--md-surface-container-lowest': '#110C0E',
+            '--md-surface-container-low': '#20181B', '--md-surface-container': '#261D20',
+            '--md-surface-container-high': '#30262A', '--md-surface-container-highest': '#3B3034',
+            '--md-on-surface': '#EFE0E3', '--md-on-surface-variant': '#C7B4B9',
+            '--md-outline': '#8F7C81', '--md-outline-variant': '#382B2F',
+          },
+        },
+        indigo: {
+          name: 'Indigo',
+          swatch: '#4355B9',
+          light: {
+            '--md-primary': '#4355B9', '--md-on-primary': '#FFFFFF',
+            '--md-primary-container': '#DEE0FF', '--md-on-primary-container': '#00105C',
+            '--md-secondary': '#5B5D72', '--md-on-secondary': '#FFFFFF',
+            '--md-secondary-container': '#E0E1F9', '--md-on-secondary-container': '#181A2C',
+            '--md-tertiary': '#77536D', '--md-on-tertiary': '#FFFFFF',
+            '--md-tertiary-container': '#FFD7F1', '--md-on-tertiary-container': '#2D1228',
+            '--md-surface': '#FBF8FF', '--md-surface-container-lowest': '#FFFFFF',
+            '--md-surface-container-low': '#F4F2FA', '--md-surface-container': '#EEEDF5',
+            '--md-surface-container-high': '#E8E7EF', '--md-surface-container-highest': '#E3E1E9',
+            '--md-on-surface': '#1B1B21', '--md-on-surface-variant': '#46464F',
+            '--md-outline': '#767680', '--md-outline-variant': '#C6C5D0',
+          },
+          dark: {
+            '--md-primary': '#BAC3FF', '--md-on-primary': '#0E2488',
+            '--md-primary-container': '#2A3B9B', '--md-on-primary-container': '#DEE0FF',
+            '--md-secondary': '#C4C5DD', '--md-on-secondary': '#2D2F42',
+            '--md-secondary-container': '#3E4156', '--md-on-secondary-container': '#E0E1F9',
+            '--md-tertiary': '#E6B9D7', '--md-on-tertiary': '#45263D',
+            '--md-tertiary-container': '#5A3851', '--md-on-tertiary-container': '#FFD7F1',
+            '--md-surface': '#111218', '--md-surface-container-lowest': '#0C0D12',
+            '--md-surface-container-low': '#181921', '--md-surface-container': '#1E1F28',
+            '--md-surface-container-high': '#272933', '--md-surface-container-highest': '#31333E',
+            '--md-on-surface': '#E5E5EE', '--md-on-surface-variant': '#B8B8C7',
+            '--md-outline': '#80808F', '--md-outline-variant': '#2C2E3A',
+          },
+        },
       };
 
 
@@ -842,11 +1011,22 @@
         { id: 'connect', label: 'Connect' },
       ];
 
+      function pickRandomPalette(excludeKey) {
+        const keys = Object.keys(MD3_PALETTES);
+        const pool = keys.length > 1 && excludeKey ? keys.filter((k) => k !== excludeKey) : keys;
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      let lastSeed = null;
+      try { lastSeed = sessionStorage.getItem('tiraq_last_seed'); } catch {}
+      const initialSeed = pickRandomPalette(lastSeed);
+      try { sessionStorage.setItem('tiraq_last_seed', initialSeed); } catch {}
+
       const sysMedia = window.matchMedia('(prefers-color-scheme: dark)');
       let state = {
         isDark: sysMedia.matches,
         manualDarkOverride: false,
-        seedTheme: 'emerald',
+        seedTheme: initialSeed,
         activeSkillTab: 'languages',
         activeCategory: 'All',
         searchQuery: '',
@@ -856,11 +1036,6 @@
         paletteMenuOpen: false,
         scrolled: false,
       };
-
-      try {
-        const savedSeed = localStorage.getItem('tiraq_md3_seed');
-        if (savedSeed && MD3_PALETTES[savedSeed]) state.seedTheme = savedSeed;
-      } catch {}
 
       function applyTheme() {
         const pal = MD3_PALETTES[state.seedTheme] || MD3_PALETTES.emerald;
@@ -894,7 +1069,7 @@
       function renderPaletteMenu() {
         const menu = document.getElementById('palette-menu');
         const keys = Object.keys(MD3_PALETTES);
-        menu.innerHTML = `<div class="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider" style="color: var(--md-on-surface-variant);">MD3 Dynamic Seed</div>` +
+        menu.innerHTML = `<div class="px-3 py-1.5 flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider" style="color: var(--md-on-surface-variant);"><span>MD3 Palette</span><button id="shuffle-palette-btn" type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold" style="background-color: var(--md-primary-container); color: var(--md-on-primary-container);"><i data-lucide="shuffle" class="w-2.5 h-2.5"></i>Random</button></div>` +
           keys.map((key) => {
             const p = MD3_PALETTES[key];
             const sel = state.seedTheme === key;
@@ -906,10 +1081,20 @@
               ${sel ? '<i data-lucide="check" class="w-4 h-4"></i>' : ''}
             </button>`;
           }).join('');
+        const shuffleBtn = document.getElementById('shuffle-palette-btn');
+        if (shuffleBtn) {
+          shuffleBtn.addEventListener('click', () => {
+            state.seedTheme = pickRandomPalette(state.seedTheme);
+            try { sessionStorage.setItem('tiraq_last_seed', state.seedTheme); } catch {}
+            applyTheme();
+            renderPaletteMenu();
+            refreshIcons();
+          });
+        }
         menu.querySelectorAll('button[data-seed]').forEach((btn) => {
           btn.addEventListener('click', () => {
             state.seedTheme = btn.getAttribute('data-seed');
-            try { localStorage.setItem('tiraq_md3_seed', state.seedTheme); } catch {}
+            try { sessionStorage.setItem('tiraq_last_seed', state.seedTheme); } catch {}
             state.paletteMenuOpen = false;
             menu.classList.remove('menu-open'); menu.classList.add('menu-closed');
             applyTheme();
@@ -1033,7 +1218,7 @@
 
         document.getElementById('filter-chips').innerHTML = CATEGORIES.map((cat) => {
           const active = state.activeCategory === cat;
-          return `<button type="button" data-cat="${cat}" class="md3-state-layer inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border text-xs sm:text-sm font-medium transition-all duration-200 active:scale-95" style="background-color: ${active ? 'var(--md-secondary-container)' : 'var(--md-surface-container-low)'}; color: ${active ? 'var(--md-on-secondary-container)' : 'var(--md-on-surface-variant)'}; border-color: ${active ? 'transparent' : 'var(--md-outline-variant)'};">
+          return `<button type="button" data-cat="${cat}" class="md3-state-layer md3-chip inline-flex items-center gap-1.5 px-4 py-2 ${active ? 'rounded-full' : 'rounded-xl'} border text-xs sm:text-sm font-medium active:scale-95" style="background-color: ${active ? 'var(--md-secondary-container)' : 'var(--md-surface-container-low)'}; color: ${active ? 'var(--md-on-secondary-container)' : 'var(--md-on-surface-variant)'}; border-color: ${active ? 'transparent' : 'var(--md-outline-variant)'};">
             ${active ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
             ${cat}
           </button>`;
@@ -1354,14 +1539,86 @@
         modal.classList.add('modal-closed');
       }
 
+      // Material 3 Expressive Damped-Harmonic Spring Physics Engine
+      // Spatial springs allow subtle overshoot (dampingRatio < 1); interruptible & velocity-preserving
+      const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function createSpring({ stiffness = 520, dampingRatio = 0.74, onUpdate }) {
+        let value = 0, target = 0, velocity = 0, initialized = false, raf = null, lastTime = 0;
+        const damping = 2 * dampingRatio * Math.sqrt(stiffness);
+        function step(now) {
+          const dt = Math.min(0.032, (now - lastTime) / 1000 || 0.016);
+          lastTime = now;
+          const force = -stiffness * (value - target) - damping * velocity;
+          velocity += force * dt;
+          value += velocity * dt;
+          onUpdate(value);
+          if (Math.abs(value - target) < 0.002 && Math.abs(velocity) < 0.01) {
+            value = target;
+            velocity = 0;
+            onUpdate(value);
+            raf = null;
+            return;
+          }
+          raf = requestAnimationFrame(step);
+        }
+        return {
+          set(nextTarget, instant = false) {
+            target = nextTarget;
+            if (!initialized || instant || prefersReducedMotion()) {
+              initialized = true;
+              value = nextTarget;
+              velocity = 0;
+              if (raf) { cancelAnimationFrame(raf); raf = null; }
+              onUpdate(value);
+              return;
+            }
+            if (!raf) {
+              lastTime = performance.now();
+              raf = requestAnimationFrame(step);
+            }
+          },
+          impulse(kickVelocity) {
+            if (prefersReducedMotion()) return;
+            velocity += kickVelocity;
+            if (!raf) {
+              lastTime = performance.now();
+              raf = requestAnimationFrame(step);
+            }
+          }
+        };
+      }
+
+      let navXVal = 0, navWVal = 0;
+      const navXSpring = createSpring({
+        stiffness: 460,
+        dampingRatio: 0.72,
+        onUpdate(v) {
+          navXVal = v;
+          const ind = document.getElementById('nav-pill-indicator');
+          if (ind) ind.style.transform = `translateX(${v.toFixed(2)}px)`;
+        }
+      });
+      const navWSpring = createSpring({
+        stiffness: 460,
+        dampingRatio: 0.76,
+        onUpdate(v) {
+          navWVal = v;
+          const ind = document.getElementById('nav-pill-indicator');
+          if (ind) ind.style.width = `${v.toFixed(2)}px`;
+        }
+      });
+      let navInitialized = false;
+
       function updateNavIndicator() {
         const nav = document.getElementById('desktop-nav');
         const ind = document.getElementById('nav-pill-indicator');
         if (!nav || !ind) return;
         const activeEl = nav.querySelector(`.nav-pill[data-nav="${state.activeSection}"]`);
         if (!activeEl || activeEl.offsetWidth === 0) return;
-        ind.style.width = `${activeEl.offsetWidth}px`;
-        ind.style.transform = `translateX(${activeEl.offsetLeft}px)`;
+        navXSpring.set(activeEl.offsetLeft, !navInitialized);
+        navWSpring.set(activeEl.offsetWidth, !navInitialized);
+        navInitialized = true;
         ind.style.opacity = '1';
       }
 
@@ -1495,16 +1752,30 @@
         ripple.addEventListener('animationend', () => ripple.remove());
       });
 
+      const stackSprings = new WeakMap();
+      function getStackSpring(card) {
+        if (!stackSprings.has(card)) {
+          stackSprings.set(card, createSpring({
+            stiffness: 280,
+            dampingRatio: 0.78,
+            onUpdate(scale) {
+              card.style.transform = `scale(${scale.toFixed(4)})`;
+            }
+          }));
+        }
+        return stackSprings.get(card);
+      }
+
       function updateStackDepth() {
         const slots = document.querySelectorAll('#scroll-stack-list .stack-slot');
         if (!slots.length) return;
         slots.forEach((slot, idx) => {
           const card = slot.querySelector('.md3-stack-card');
           if (!card) return;
+          const sp = getStackSpring(card);
           const nextSlot = slots[idx + 1];
           if (!nextSlot) {
-            card.style.transform = 'scale(1)';
-            card.style.opacity = '1';
+            sp.set(1);
             return;
           }
           const rect = slot.getBoundingClientRect();
@@ -1512,18 +1783,35 @@
           const dist = nextRect.top - rect.top;
           const maxDist = Math.max(220, rect.height);
           const progress = Math.min(1, Math.max(0, 1 - dist / maxDist));
-          const scale = 1 - progress * 0.04;
-          card.style.transform = `scale(${scale.toFixed(4)})`;
-          card.style.opacity = '1';
+          sp.set(1 - progress * 0.045);
         });
       }
+
+      // M3 Expressive Neighbor-Reaction Physics on Filter Chips & Buttons
+      document.addEventListener('pointerdown', (e) => {
+        if (prefersReducedMotion()) return;
+        const chip = e.target.closest('.md3-chip, .md3-expressive-btn');
+        if (!chip) return;
+        const prev = chip.previousElementSibling;
+        const next = chip.nextElementSibling;
+        if (prev && (prev.classList.contains('md3-chip') || prev.classList.contains('md3-expressive-btn'))) {
+          prev.style.transform = 'translateX(-4px)';
+          setTimeout(() => { prev.style.transform = ''; }, 240);
+        }
+        if (next && (next.classList.contains('md3-chip') || next.classList.contains('md3-expressive-btn'))) {
+          next.style.transform = 'translateX(4px)';
+          setTimeout(() => { next.style.transform = ''; }, 240);
+        }
+      });
 
       window.addEventListener('scroll', () => {
         updateStackDepth();
         const docH = document.documentElement.scrollHeight - window.innerHeight;
         const prog = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
         const barProg = document.getElementById('scroll-progress');
-        if (barProg) barProg.style.transform = `scaleX(${prog})`;
+        const trackRest = document.getElementById('scroll-track-rest');
+        if (barProg) barProg.style.width = `${(prog * 100).toFixed(2)}%`;
+        if (trackRest) trackRest.style.opacity = prog > 0.01 && prog < 0.995 ? '0.85' : '0';
         const isSc = window.scrollY > 16;
         if (isSc !== state.scrolled) {
           state.scrolled = isSc;
@@ -1576,11 +1864,50 @@
         return { category: 'Audio & Apps', badge: 'Repo' };
       }
 
+      const MD3_EXPRESSIVE_SHAPES = [
+        // 1. Soft 8-lobe Scalloped Cookie
+        'M12 2 C15.2 2 16 5.2 18.4 5.6 C20.8 6 22 8.8 22 12 C22 15.2 18.8 16 18.4 18.4 C18 20.8 15.2 22 12 22 C8.8 22 8 18.8 5.6 18.4 C3.2 18 2 15.2 2 12 C2 8.8 5.2 8 5.6 5.6 C6 3.2 8.8 2 12 2 Z',
+        // 2. 4-Leaf Clover
+        'M12 3.2 C16.5 1.2 22.8 4.5 20.8 12 C22.8 19.5 16.5 22.8 12 20.8 C7.5 22.8 1.2 19.5 3.2 12 C1.2 4.5 7.5 1.2 12 3.2 Z',
+        // 3. Soft Squircle / Rounded Diamond
+        'M12 2.2 C16.8 2.2 21.8 7.2 21.8 12 C21.8 16.8 16.8 21.8 12 21.8 C7.2 21.8 2.2 16.8 2.2 12 C2.2 7.2 7.2 2.2 12 2.2 Z',
+        // 4. 4-Point Expressive Starburst
+        'M12 1.8 C14.2 7.2 16.8 9.8 22.2 12 C16.8 14.2 14.2 16.8 12 22.2 C9.8 16.8 7.2 14.2 1.8 12 C7.2 9.8 9.8 7.2 12 1.8 Z',
+        // 5. Rounded Pill / Capsule
+        'M12 4.2 C18.5 4.2 21.8 7.2 21.8 12 C21.8 16.8 18.5 19.8 12 19.8 C5.5 19.8 2.2 16.8 2.2 12 C2.2 7.2 5.5 4.2 12 4.2 Z',
+      ];
+      let md3LoaderTimer = null;
+      let md3ShapeIdx = 0;
+
+      function setMd3MorphCadence(ms, fastSpin) {
+        const loader = document.getElementById('sync-github-loader');
+        if (loader) loader.classList.toggle('is-loading', !!fastSpin);
+        if (md3LoaderTimer) clearInterval(md3LoaderTimer);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        md3LoaderTimer = setInterval(() => {
+          md3ShapeIdx = (md3ShapeIdx + 1) % MD3_EXPRESSIVE_SHAPES.length;
+          const nextD = MD3_EXPRESSIVE_SHAPES[md3ShapeIdx];
+          const syncShape = document.getElementById('sync-github-shape');
+          if (syncShape) syncShape.setAttribute('d', nextD);
+          document.querySelectorAll('.md3-morph-path').forEach((p, i) => {
+            p.setAttribute('d', MD3_EXPRESSIVE_SHAPES[(md3ShapeIdx + i + 2) % MD3_EXPRESSIVE_SHAPES.length]);
+          });
+        }, ms);
+      }
+
+      function startMd3Loader() {
+        setMd3MorphCadence(420, true);
+      }
+
+      function stopMd3Loader() {
+        setMd3MorphCadence(1150, false);
+      }
+
       async function syncGitHubRepos() {
         const statusEl = document.getElementById('sync-github-status');
-        const iconEl = document.getElementById('sync-github-icon');
         if (statusEl) statusEl.textContent = 'Syncing GitHub…';
-        if (iconEl) iconEl.classList.add('animate-spin');
+        startMd3Loader();
+        const startedAt = Date.now();
 
         const sources = [
           { org: 'fogos-5-4', url: 'https://api.github.com/orgs/fogos-5-4/repos?per_page=100&sort=updated' },
@@ -1654,7 +1981,9 @@
         } catch {
           if (statusEl) statusEl.textContent = 'Cached snapshot';
         } finally {
-          if (iconEl) iconEl.classList.remove('animate-spin');
+          const elapsed = Date.now() - startedAt;
+          const minShow = Math.max(0, 1100 - elapsed);
+          setTimeout(stopMd3Loader, minShow);
         }
       }
 
@@ -1679,6 +2008,72 @@
           }, 320);
         }, 3400);
       })();
+
+      // Smooth Word-by-Word Illumination Wave for About Bio Card (calm, ~1.4s, zero waiting)
+      let aboutTypeRunId = 0;
+      function prepareAboutWords() {
+        const els = [
+          document.getElementById('about-type-1'),
+          document.getElementById('about-type-2'),
+          document.getElementById('about-type-3'),
+        ].filter(Boolean);
+        const allSpans = [];
+        els.forEach((el) => {
+          const full = el.getAttribute('data-text') || el.textContent || '';
+          const words = full.split(/(\s+)/);
+          el.innerHTML = '';
+          words.forEach((token) => {
+            if (!token) return;
+            if (/^\s+$/.test(token)) {
+              el.appendChild(document.createTextNode(token));
+            } else {
+              const span = document.createElement('span');
+              span.className = 'md3-bio-word';
+              span.textContent = token;
+              el.appendChild(span);
+              allSpans.push(span);
+            }
+          });
+        });
+        return allSpans;
+      }
+
+      const aboutWordSpans = prepareAboutWords();
+
+      function runAboutTypewriter() {
+        if (!aboutWordSpans.length) return;
+        const myRun = ++aboutTypeRunId;
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          aboutWordSpans.forEach((sp) => sp.classList.add('is-lit'));
+          return;
+        }
+
+        aboutWordSpans.forEach((sp) => sp.classList.remove('is-lit'));
+        void document.body.offsetWidth;
+
+        aboutWordSpans.forEach((sp, idx) => {
+          setTimeout(() => {
+            if (myRun !== aboutTypeRunId) return;
+            sp.classList.add('is-lit');
+          }, idx * 24);
+        });
+      }
+
+      const aboutCardEl = document.getElementById('about-bio-card');
+      if (aboutCardEl) {
+        const aboutTypeObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              runAboutTypewriter();
+              aboutTypeObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.25 });
+        aboutTypeObserver.observe(aboutCardEl);
+      }
+      const replayTypeBtn = document.getElementById('replay-about-type-btn');
+      if (replayTypeBtn) replayTypeBtn.addEventListener('click', runAboutTypewriter);
 
       // Initial Render
       applyTheme();
